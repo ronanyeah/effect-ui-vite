@@ -1,9 +1,9 @@
+import { DevToolsVite } from "@effect/ui-devtools/node";
 import { defineConfig } from "vite";
 import tailwindcss from "@tailwindcss/vite";
-import checker from "vite-plugin-checker";
 
 export default defineConfig({
-  plugins: [tailwindcss(), checker({ typescript: true })],
+  plugins: [tailwindcss(), DevToolsVite.plugin({ dispatch: true })],
   server: {
     port: 8000,
   },

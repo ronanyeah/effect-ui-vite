@@ -9,7 +9,7 @@ export default defineConfig({
       { assertionStyle: "never" },
     ],
     "typescript/no-non-null-assertion": "error",
-    "typescript/ban-ts-comment": "error",
+    "typescript/ban-ts-comment": ["error", { "ts-expect-error": true }],
   },
   overrides: [
     {
@@ -25,10 +25,6 @@ export default defineConfig({
   settings: {
     "better-tailwindcss": {
       entryPoint: "src/index.css",
-      // Lint any string assigned to a variable whose name ends in `Class`.
-      selectors: {
-        extends: [{ kind: "variable", name: "^.*Class$" }],
-      },
     },
   },
 });

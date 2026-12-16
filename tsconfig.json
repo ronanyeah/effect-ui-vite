@@ -2,7 +2,17 @@
   "extends": "@tsconfig/strictest/tsconfig.json",
   "compilerOptions": {
     "verbatimModuleSyntax": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "plugins": [
+      {
+        "name": "@effect/language-service",
+        "diagnosticSeverity": {
+          // `effect/ui` is marked `@stability experimental` in Effect v4;
+          // remove this override once `effect/ui` stabilizes.
+          "experimentalApiUsage": "off"
+        }
+      }
+    ]
   },
   "include": ["vite.config.ts", "src/**/*.ts"]
 }

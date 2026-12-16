@@ -1,8 +1,7 @@
 import { Context, Data, Effect, Layer } from "effect";
 
-export class HashError extends Data.TaggedError("HashError")<{
-  readonly reason: string;
-  readonly cause?: unknown;
+export class HashFailed extends Data.TaggedError("HashFailed")<{
+  readonly cause: unknown;
 }> {}
 
 const toHex = (buffer: ArrayBuffer): string =>
@@ -13,7 +12,7 @@ const toHex = (buffer: ArrayBuffer): string =>
 export class Hasher extends Context.Service<
   Hasher,
   {
-    sha256(input: string): Effect.Effect<string, HashError>;
+    sha256(input: string): Effect.Effect<string, HashFailed>;
   }
 >()("app/Hasher") {
   static readonly layerBrowser = Layer.succeed(
@@ -26,11 +25,7 @@ export class Hasher extends Context.Service<
             const digest = await crypto.subtle.digest("SHA-256", bytes);
             return toHex(digest);
           },
-          catch: (cause) =>
-            new HashError({
-              reason: "Couldn't hash todo with Web Crypto",
-              cause,
-            }),
+          catch: (cause) => new HashFailed({ cause }),
         }).pipe(Effect.tapError((error) => Effect.logError(error.cause))),
     }),
   );
