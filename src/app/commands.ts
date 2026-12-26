@@ -1,14 +1,14 @@
 import { Effect, Random, Schema } from "effect";
 import { Command } from "effect/ui";
-import { Todo } from "../Todo";
-import { Clipboard } from "../services/Clipboard";
-import { Hasher } from "../services/Hasher";
+import { Todo } from "../Todo.ts";
+import { Clipboard } from "../services/Clipboard.ts";
+import { Hasher } from "../services/Hasher.ts";
 import {
   type StorageLoadError,
   type StorageSaveError,
   TodoStorage,
-} from "../services/TodoStorage";
-import { AppMessage } from "./model";
+} from "../services/TodoStorage.ts";
+import { AppMessage } from "./model.ts";
 
 const formatLoadError = (error: StorageLoadError): string => {
   switch (error._tag) {

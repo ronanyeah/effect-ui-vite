@@ -8,7 +8,7 @@ import {
   Schema,
   Stream,
 } from "effect";
-import { Todo } from "../Todo";
+import { Todo } from "../Todo.ts";
 
 const STORAGE_KEY = "effect-ui-vite.todos.v1";
 

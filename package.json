@@ -2,23 +2,26 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "oxlint --type-aware --deny-warnings",
+    "lint:fix": "oxlint --type-aware --fix",
+    "test": "node --test 'src/**/*.test.ts'",
     "typecheck": "effect-tsgo tsc --noEmit",
     "watch": "vite"
   },
   "dependencies": {
-    "@effect/platform-node": "^4.2.1",
-    "@effect/tsgo": "^0.78.0",
-    "@effect/ui-devtools": "^4.2.1",
+    "@effect/platform-node": "^4.2.2",
+    "@effect/tsgo": "^0.80.0",
+    "@effect/ui-devtools": "^4.2.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/strictest": "^2.0.9",
-    "effect": "^4.2.1",
+    "@types/node": "^26.6.12",
+    "effect": "^4.2.2",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
-    "oxlint": "^1.98.0",
-    "tailwind-variants": "^4.1.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tailwind-variants": "^4.2.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.4"
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

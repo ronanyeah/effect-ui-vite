@@ -1,7 +1,7 @@
 import { Schema } from "effect";
 import { UiSchema } from "effect/ui";
 import { Html } from "effect/ui/html";
-import { Filter, Todo } from "../Todo";
+import { Filter, Todo } from "../Todo.ts";
 
 export const AppModel = Schema.Struct({
   todos: Schema.Array(Todo),

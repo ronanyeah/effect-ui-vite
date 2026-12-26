@@ -1,8 +1,8 @@
 import { Button, Checkbox } from "effect/ui/kit";
-import type { Filter, Todo } from "../Todo";
-import { CreateTodo } from "./commands";
-import { AppDef, AppMessage } from "./model";
-import { button, input, todoRow, ui } from "./styles";
+import type { Filter, Todo } from "../Todo.ts";
+import { CreateTodo } from "./commands.ts";
+import { AppDef, AppMessage } from "./model.ts";
+import { button, input, todoRow, ui } from "./styles.ts";
 
 const FILTERS: ReadonlyArray<{ readonly value: Filter; readonly label: string }> =
   [

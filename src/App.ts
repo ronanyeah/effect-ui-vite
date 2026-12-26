@@ -1,16 +1,14 @@
-import "./index.css";
-
 import { Effect, Layer, Result, Stream } from "effect";
 import { Component, Head, Subscription, UiStruct } from "effect/ui";
-import { CopyHash, CreateTodo, LoadTodos, SaveTodos } from "./app/commands";
-import { AppDef, AppMessage } from "./app/model";
-import { appView, shortHash } from "./app/view";
-import { Clipboard } from "./services/Clipboard";
-import { Hasher } from "./services/Hasher";
-import { TodoStorage } from "./services/TodoStorage";
+import { CopyHash, CreateTodo, LoadTodos, SaveTodos } from "./app/commands.ts";
+import { AppDef, AppMessage } from "./app/model.ts";
+import { appView, shortHash } from "./app/view.ts";
+import { Clipboard } from "./services/Clipboard.ts";
+import { Hasher } from "./services/Hasher.ts";
+import { TodoStorage } from "./services/TodoStorage.ts";
 
-export { CopyHash, CreateTodo, LoadTodos, SaveTodos } from "./app/commands";
-export { AppMessage } from "./app/model";
+export { CopyHash, CreateTodo, LoadTodos, SaveTodos } from "./app/commands.ts";
+export { AppMessage } from "./app/model.ts";
 
 export const AppNoDeps = AppDef.make({
   init: ($) =>
